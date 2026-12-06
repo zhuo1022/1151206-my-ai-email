@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "每日晨報",
+  title: "Daily News",
   description: "天氣、台積電股價、房地產新聞與每日鼓勵",
 };
 

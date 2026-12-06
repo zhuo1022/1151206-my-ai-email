@@ -102,7 +102,7 @@ export default function Home() {
       <main className="w-full max-w-5xl px-4 py-10 sm:px-8">
         <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">每日晨報</h1>
+            <h1 className="text-3xl font-bold tracking-tight">Daily News</h1>
             <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
               {data ? `${data.date} · 更新於 ${fmtTime(data.generatedAt)}` : "載入中…"}
             </p>
@@ -135,20 +135,6 @@ export default function Home() {
 
         {data && (
           <div className={`grid gap-6 md:grid-cols-2 ${loading ? "opacity-60" : ""}`}>
-            {/* 鼓勵的話 */}
-            <Card
-              title="給你的一段話"
-              icon="💪"
-              error={errors.ai}
-              className="md:col-span-2 bg-gradient-to-br from-amber-50 to-rose-50 dark:from-amber-950/30 dark:to-rose-950/30"
-            >
-              {ai?.encouragement ? (
-                <p className="text-lg leading-8">{ai.encouragement}</p>
-              ) : (
-                !errors.ai && <p className="text-zinc-500">（沒有產生內容）</p>
-              )}
-            </Card>
-
             {/* 天氣 */}
             <Card title="今日天氣" icon="🌤️" error={errors.weather}>
               {weather && (
@@ -230,6 +216,20 @@ export default function Home() {
                 </ul>
               ) : (
                 !errors.news && <p className="mt-4 text-zinc-500">今天還沒有相關新聞</p>
+              )}
+            </Card>
+
+            {/* 鼓勵的話 */}
+            <Card
+              title="給你的一段話"
+              icon="💪"
+              error={errors.ai}
+              className="md:col-span-2 bg-gradient-to-br from-amber-50 to-rose-50 dark:from-amber-950/30 dark:to-rose-950/30"
+            >
+              {ai?.encouragement ? (
+                <p className="text-lg leading-8">{ai.encouragement}</p>
+              ) : (
+                !errors.ai && <p className="text-zinc-500">（沒有產生內容）</p>
               )}
             </Card>
           </div>
