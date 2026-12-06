@@ -5,7 +5,7 @@ import { SentEmail } from "@/models/SentEmail";
 
 // 用 Resend 寄出晨報，並把寄信紀錄（含晨報資料）存到 MongoDB。
 
-export const FROM = "每日晨報 <onboarding@resend.dev>"; // Resend 預設寄件人
+export const FROM = "Daily News <onboarding@resend.dev>"; // Resend 預設寄件人
 export const TO = "ja1022cbc@gmail.com";
 
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e));

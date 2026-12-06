@@ -1,6 +1,6 @@
 import type { Brief } from "./types";
 
-// 產生每日晨報的 Email（HTML + 純文字）。
+// 產生 Daily News 的 Email（HTML + 純文字）。
 // Email 用 table 排版 + inline style，相容 Gmail / Outlook 等信箱。
 
 const esc = (v: unknown) =>
@@ -62,7 +62,7 @@ const statRow = (cells: [string, string][]) =>
 export function buildBriefEmail(brief: Brief) {
   const { weather, stock, news, ai } = brief;
   const errors = brief.errors ?? {};
-  const subject = `每日晨報｜${brief.date}`;
+  const subject = `Daily News｜${brief.date}`;
 
   // ---- 鼓勵 ----
   const encouragementHtml = `
@@ -142,13 +142,13 @@ export function buildBriefEmail(brief: Brief) {
     <tr><td align="center" style="padding:24px 12px;">
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:16px;font-family:${FONT};">
         <tr><td style="padding:28px 24px 20px;">
-          <h1 style="margin:0;font-size:24px;color:#18181b;">☀️ 每日晨報</h1>
+          <h1 style="margin:0;font-size:24px;color:#18181b;">☀️ Daily News</h1>
           <p style="margin:6px 0 0;font-size:13px;color:#71717a;">${esc(brief.date)} · 產生於 ${esc(fmtTime(brief.generatedAt))}</p>
         </td></tr>
-        ${encouragementHtml}
         ${section("🌤️ 今日天氣", errNote(errors.weather) + weatherBody)}
         ${section("📈 台積電（2330）", errNote(errors.stock) + stockBody)}
         ${section("🏠 今日房地產新聞", errNote(errors.news) + aiNote(ai?.newsSummary) + newsList)}
+        ${encouragementHtml}
         <tr><td style="padding:4px 24px 28px;font-size:12px;color:#a1a1aa;text-align:center;">
           這封信由 my-ai-email 自動產生
         </td></tr>
@@ -159,8 +159,7 @@ export function buildBriefEmail(brief: Brief) {
 </html>`;
 
   // ---- 純文字版（給不支援 HTML 的信箱） ----
-  const lines: string[] = [`每日晨報 ${brief.date}`, ""];
-  lines.push("【給你的一段話】", ai?.encouragement || "（今天沒有產生內容）", "");
+  const lines: string[] = [`Daily News ${brief.date}`, ""];
   if (weather) {
     lines.push(
       "【今日天氣】",
@@ -183,7 +182,9 @@ export function buildBriefEmail(brief: Brief) {
     lines.push("【今日房地產新聞】");
     if (ai?.newsSummary) lines.push(ai.newsSummary, "");
     news.forEach((n, i) => lines.push(`${i + 1}. ${n.title}`, `   ${n.link}`));
+    lines.push("");
   }
+  lines.push("【給你的一段話】", ai?.encouragement || "（今天沒有產生內容）");
   const text = lines.join("\n");
 
   return { subject, html, text };
